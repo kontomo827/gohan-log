@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>ごはんログ - 夕食カウンター</title>
+    <meta name="description" content="二人暮らしの夕食費を簡単に記録・精算するアプリ">
+    <meta name="theme-color" content="#fdf6ec">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍚</text></svg>">
+</head>
+<body>
+
+    <main id="app">
+
+        <!-- ========== PAGE: 今日の記録 ========== -->
+        <section id="page-record" class="page active">
+            <header class="page-header">
+                <h1 class="app-title">🍚 ごはんログ</h1>
+                <p class="page-subtitle" id="record-date-display"></p>
+            </header>
+
+            <div class="record-cards">
+                <!-- Person 1 Card -->
+                <div class="record-card" id="card-person1">
+                    <div class="record-card-header">
+                        <span class="person-avatar" id="avatar-person1">🧑</span>
+                        <span class="person-name" id="name-person1">ともき</span>
+                    </div>
+                    <button class="ate-button" id="btn-person1" type="button" aria-label="食べた/食べてない切り替え">
+                        <div class="ate-button-inner">
+                            <span class="ate-icon">🍚</span>
+                            <span class="ate-label">食べた！</span>
+                        </div>
+                        <div class="not-ate-button-inner">
+                            <span class="not-ate-icon">🙅</span>
+                            <span class="not-ate-label">食べてない</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Person 2 Card -->
+                <div class="record-card" id="card-person2">
+                    <div class="record-card-header">
+                        <span class="person-avatar" id="avatar-person2">👩</span>
+                        <span class="person-name" id="name-person2">まい</span>
+                    </div>
+                    <button class="ate-button" id="btn-person2" type="button" aria-label="食べた/食べてない切り替え">
+                        <div class="ate-button-inner">
+                            <span class="ate-icon">🍚</span>
+                            <span class="ate-label">食べた！</span>
+                        </div>
+                        <div class="not-ate-button-inner">
+                            <span class="not-ate-icon">🙅</span>
+                            <span class="not-ate-label">食べてない</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comment -->
+            <div class="comment-section glass-card">
+                <label for="today-comment" class="comment-label">📝 今日のごはんメモ</label>
+                <textarea id="today-comment" class="comment-textarea" placeholder="今日のメニューや感想を書こう..." rows="3"></textarea>
+            </div>
+
+            <!-- Today's quick stats -->
+            <div class="today-stats glass-card">
+                <div class="stat-item">
+                    <span class="stat-label">今月の記録</span>
+                    <span class="stat-value" id="stat-this-month">0日</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">今月の予算</span>
+                    <span class="stat-value" id="stat-this-budget">¥0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: カレンダー ========== -->
+        <section id="page-calendar" class="page">
+            <header class="page-header">
+                <h1 class="page-title">📅 カレンダー</h1>
+            </header>
+
+            <div class="calendar-nav">
+                <button class="cal-nav-btn" id="btn-prev-month" type="button" aria-label="前月">‹</button>
+                <h2 class="cal-month-label" id="cal-month-label"></h2>
+                <button class="cal-nav-btn" id="btn-next-month" type="button" aria-label="翌月">›</button>
+            </div>
+
+            <div class="calendar-grid-header">
+                <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+
+            <!-- Calendar Legend -->
+            <div class="calendar-legend glass-card">
+                <div class="legend-item"><span class="legend-dot both"></span>二人とも</div>
+                <div class="legend-item"><span class="legend-dot person1"></span><span id="legend-p1">ともき</span>のみ</div>
+                <div class="legend-item"><span class="legend-dot person2"></span><span id="legend-p2">まい</span>のみ</div>
+                <div class="legend-item"><span class="legend-dot none"></span>記録なし</div>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: 精算 ========== -->
+        <section id="page-settlement" class="page">
+            <header class="page-header">
+                <h1 class="page-title">💰 精算</h1>
+            </header>
+
+            <!-- Month selector for settlement -->
+            <div class="settlement-month-nav">
+                <button class="cal-nav-btn" id="btn-settle-prev" type="button">‹</button>
+                <h2 class="cal-month-label" id="settle-month-label"></h2>
+                <button class="cal-nav-btn" id="btn-settle-next" type="button">›</button>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="settle-summary">
+                <div class="settle-person-card glass-card">
+                    <div class="settle-person-name" id="settle-name1">ともき</div>
+                    <div class="settle-count"><span id="settle-count1">0</span>回</div>
+                    <div class="settle-amount" id="settle-amount1">¥0</div>
+                </div>
+                <div class="settle-plus">＋</div>
+                <div class="settle-person-card glass-card">
+                    <div class="settle-person-name" id="settle-name2">まい</div>
+                    <div class="settle-count"><span id="settle-count2">0</span>回</div>
+                    <div class="settle-amount" id="settle-amount2">¥0</div>
+                </div>
+                <div class="settle-equals">＝</div>
+                <div class="settle-total-card glass-card accent">
+                    <div class="settle-total-label">今月の予算合計</div>
+                    <div class="settle-total-amount" id="settle-total">¥0</div>
+                </div>
+            </div>
+
+            <!-- Actual Spending Input -->
+            <div class="actual-spending glass-card">
+                <label for="actual-input" class="actual-label">🧾 実際にかかった食費</label>
+                <div class="actual-input-row">
+                    <span class="yen-prefix">¥</span>
+                    <input type="number" id="actual-input" class="actual-input" placeholder="0" inputmode="numeric">
+                    <button class="actual-save-btn" id="btn-save-actual" type="button">保存</button>
+                </div>
+            </div>
+
+            <!-- Budget vs Actual Chart -->
+            <div class="chart-section glass-card">
+                <h3 class="chart-title">📊 予算 vs 実費</h3>
+                <canvas id="chart-budget" width="600" height="300"></canvas>
+                <div class="chart-diff" id="chart-diff"></div>
+            </div>
+
+            <!-- Savings Trend Chart -->
+            <div class="chart-section glass-card">
+                <h3 class="chart-title">🐷 貯金残高の推移</h3>
+                <canvas id="chart-savings" width="600" height="280"></canvas>
+                <div class="savings-current" id="savings-current"></div>
+            </div>
+
+            <!-- Past Months History -->
+            <div class="history-section glass-card">
+                <h3 class="chart-title">📋 過去の履歴</h3>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </section>
+
+        <!-- ========== PAGE: 設定 ========== -->
+        <section id="page-settings" class="page">
+            <header class="page-header">
+                <h1 class="page-title">⚙️ 設定</h1>
+            </header>
+
+            <div class="settings-group glass-card">
+                <h3 class="settings-group-title">👤 名前</h3>
+                <div class="setting-row">
+                    <label for="setting-name1">Person 1</label>
+                    <input type="text" id="setting-name1" class="setting-input" value="ともき">
+                </div>
+                <div class="setting-row">
+                    <label for="setting-name2">Person 2</label>
+                    <input type="text" id="setting-name2" class="setting-input" value="まい">
+                </div>
+            </div>
+
+            <div class="settings-group glass-card">
+                <h3 class="settings-group-title">💴 金額</h3>
+                <div class="setting-row">
+                    <label for="setting-price">1食あたり</label>
+                    <div class="price-input-wrap">
+                        <span class="yen-prefix">¥</span>
+                        <input type="number" id="setting-price" class="setting-input price" value="500" inputmode="numeric">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group glass-card">
+                <h3 class="settings-group-title">💾 データ管理</h3>
+                <div class="setting-actions">
+                    <button class="setting-btn export" id="btn-export" type="button">📤 エクスポート（バックアップ）</button>
+                    <button class="setting-btn import" id="btn-import" type="button">📥 インポート（復元）</button>
+                    <input type="file" id="import-file" accept=".json" style="display:none">
+                    <button class="setting-btn danger" id="btn-delete-all" type="button">🗑️ 全データ削除</button>
+                </div>
+            </div>
+
+            <div class="settings-group glass-card">
+                <h3 class="settings-group-title">ℹ️ アプリ情報</h3>
+                <p class="app-info">ごはんログ v1.0</p>
+                <p class="app-info sub">二人暮らしの夕食費精算アプリ</p>
+            </div>
+
+            <button class="setting-btn save-settings" id="btn-save-settings" type="button">✅ 設定を保存</button>
+        </section>
+    </main>
+
+    <!-- ========== MODAL: Day Detail ========== -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3 class="modal-date" id="modal-date"></h3>
+                <button class="modal-close" id="modal-close" type="button">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-record-cards">
+                    <div class="modal-person-card" id="modal-card-p1">
+                        <span class="modal-person-name" id="modal-name-p1">ともき</span>
+                        <button class="ate-button small" id="modal-btn-p1" type="button">
+                            <div class="ate-button-inner">
+                                <span class="ate-icon">🍚</span>
+                                <span class="ate-label">食べた</span>
+                            </div>
+                            <div class="not-ate-button-inner">
+                                <span class="not-ate-icon">🙅</span>
+                                <span class="not-ate-label">食べてない</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="modal-person-card" id="modal-card-p2">
+                        <span class="modal-person-name" id="modal-name-p2">まい</span>
+                        <button class="ate-button small" id="modal-btn-p2" type="button">
+                            <div class="ate-button-inner">
+                                <span class="ate-icon">🍚</span>
+                                <span class="ate-label">食べた</span>
+                            </div>
+                            <div class="not-ate-button-inner">
+                                <span class="not-ate-icon">🙅</span>
+                                <span class="not-ate-label">食べてない</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-comment-section">
+                    <label for="modal-comment" class="comment-label">📝 メモ</label>
+                    <textarea id="modal-comment" class="comment-textarea" placeholder="この日のメモ..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="modal-save-btn" id="modal-save" type="button">💾 保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <!-- ========== BOTTOM NAV ========== -->
+    <nav id="bottom-nav" class="bottom-nav">
+        <button class="nav-tab active" data-page="record" type="button">
+            <span class="nav-icon">🍚</span>
+            <span class="nav-label">記録</span>
+        </button>
+        <button class="nav-tab" data-page="calendar" type="button">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">カレンダー</span>
+        </button>
+        <button class="nav-tab" data-page="settlement" type="button">
+            <span class="nav-icon">💰</span>
+            <span class="nav-label">精算</span>
+        </button>
+        <button class="nav-tab" data-page="settings" type="button">
+            <span class="nav-icon">⚙️</span>
+            <span class="nav-label">設定</span>
+        </button>
+    </nav>
+</body>
+</html>
