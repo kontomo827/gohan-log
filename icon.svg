@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFB75E"/>
+      <stop offset="100%" stop-color="#FF8C42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="192" height="192" rx="44" fill="url(#bg)"/>
+
+  <!-- Steam -->
+  <path d="M76 90 C72 80 78 70 74 60" stroke="rgba(255,255,255,0.80)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M96 85 C92 75 98 65 94 55" stroke="rgba(255,255,255,0.80)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M116 90 C112 80 118 70 114 60" stroke="rgba(255,255,255,0.80)" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Bowl body -->
+  <path d="M44 110 Q46 152 96 152 Q146 152 148 110 Z" fill="white"/>
+  <!-- Bowl rim -->
+  <ellipse cx="96" cy="110" rx="52" ry="13" fill="white"/>
+  <!-- Rice dome -->
+  <ellipse cx="96" cy="101" rx="48" ry="21" fill="#FFF8F2"/>
+  <!-- Bowl foot -->
+  <rect x="79" y="150" width="34" height="9" rx="4.5" fill="white"/>
+  <rect x="73" y="157" width="46" height="7" rx="3.5" fill="#FFE0C0"/>
+</svg>

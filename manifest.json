@@ -1,0 +1,17 @@
+{
+  "name": "ごはんログ",
+  "short_name": "ごはんログ",
+  "description": "二人暮らしの夕食費を簡単に記録・精算するアプリ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdf6ec",
+  "theme_color": "#FF8C42",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
